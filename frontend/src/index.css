@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom CSS Variables ──────────────────────────────────────────────────── */
+:root {
+  --bg-primary:   #030308;
+  --bg-secondary: #07070f;
+  --bg-card:      #0d0d1a;
+  --border:       rgba(255,255,255,0.07);
+  --cyan:         #00f5ff;
+  --purple:       #bf5fff;
+  --emerald:      #00ff88;
+  --rose:         #ff4d6d;
+  --amber:        #ffb700;
+  --blue:         #4361ee;
+}
+
+/* ── Base Reset ────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  background:  var(--bg-primary);
+  color:        #e8e8f0;
+  font-family:  'Sora', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 6px; height: 6px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: rgba(0,245,255,0.25); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,245,255,0.5); }
+
+/* ── Glass Card ────────────────────────────────────────────────────────────── */
+@layer components {
+  .glass-card {
+    @apply bg-space-800/60 backdrop-blur-md border border-white/[0.07] rounded-xl;
+  }
+
+  .neon-border-cyan {
+    border-color: rgba(0,245,255,0.4);
+    box-shadow: 0 0 12px rgba(0,245,255,0.2), inset 0 0 12px rgba(0,245,255,0.05);
+  }
+
+  .neon-border-purple {
+    border-color: rgba(191,95,255,0.4);
+    box-shadow: 0 0 12px rgba(191,95,255,0.2);
+  }
+
+  .neon-text-cyan    { color: #00f5ff; text-shadow: 0 0 10px rgba(0,245,255,0.6); }
+  .neon-text-purple  { color: #bf5fff; text-shadow: 0 0 10px rgba(191,95,255,0.6); }
+  .neon-text-emerald { color: #00ff88; text-shadow: 0 0 10px rgba(0,255,136,0.6); }
+
+  .btn-neon {
+    @apply font-mono text-sm px-4 py-2 rounded-lg border transition-all duration-200
+           hover:scale-[1.03] active:scale-[0.97] cursor-pointer;
+  }
+
+  .btn-cyan {
+    @apply btn-neon bg-neon-cyan/10 border-neon-cyan/40 text-neon-cyan
+           hover:bg-neon-cyan/20 hover:shadow-neon-cyan;
+  }
+
+  .btn-purple {
+    @apply btn-neon bg-neon-purple/10 border-neon-purple/40 text-neon-purple
+           hover:bg-neon-purple/20 hover:shadow-neon-purple;
+  }
+
+  .btn-emerald {
+    @apply btn-neon bg-neon-emerald/10 border-neon-emerald/40 text-neon-emerald
+           hover:bg-neon-emerald/20 hover:shadow-neon-emerald;
+  }
+
+  .base-chip {
+    @apply inline-flex items-center justify-center w-8 h-8 rounded-md
+           font-mono text-sm font-bold border cursor-pointer
+           transition-all duration-150 hover:scale-110 select-none;
+  }
+
+  .base-A { @apply text-neon-emerald border-neon-emerald/50 bg-neon-emerald/10 hover:bg-neon-emerald/25 hover:shadow-neon-emerald; }
+  .base-T { @apply text-neon-rose border-neon-rose/50 bg-neon-rose/10 hover:bg-neon-rose/25 hover:shadow-neon-rose; }
+  .base-C { @apply text-neon-blue border-neon-blue/50 bg-neon-blue/10 hover:bg-neon-blue/25; }
+  .base-G { @apply text-neon-amber border-neon-amber/50 bg-neon-amber/10 hover:bg-neon-amber/25 hover:shadow-neon-amber; }
+}
+
+/* ── React Flow Overrides ──────────────────────────────────────────────────── */
+.react-flow__background { background: transparent !important; }
+.react-flow__minimap    { background: rgba(7,7,15,0.8) !important; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); }
+.react-flow__controls   { background: rgba(13,13,26,0.9) !important; border: 1px solid rgba(255,255,255,0.08) !important; border-radius: 8px; }
+.react-flow__controls button { background: transparent !important; border: none !important; color: #00f5ff !important; }
+.react-flow__controls button:hover { background: rgba(0,245,255,0.1) !important; }
+.react-flow__edge-path { filter: drop-shadow(0 0 3px rgba(0,245,255,0.4)); }
+
+/* ── DNA Loading Spinner ────────────────────────────────────────────────────── */
+.dna-spinner {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+}
+.dna-spinner span {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: dnaBounce 1.2s ease-in-out infinite;
+}
+.dna-spinner span:nth-child(1) { background: #00f5ff; animation-delay: 0s; }
+.dna-spinner span:nth-child(2) { background: #bf5fff; animation-delay: 0.15s; }
+.dna-spinner span:nth-child(3) { background: #00ff88; animation-delay: 0.3s; }
+.dna-spinner span:nth-child(4) { background: #ff4d6d; animation-delay: 0.45s; }
+
+@keyframes dnaBounce {
+  0%, 100% { transform: scaleY(1);   opacity: 1; }
+  50%       { transform: scaleY(2.5); opacity: 0.7; }
+}
